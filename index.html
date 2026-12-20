@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Liberty · Sales &amp; Management</title>
+<meta name="description" content="Liberty Developments — internal sales and management workspace.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06120C">
+<meta property="og:title" content="Liberty · Sales &amp; Management">
+<meta property="og:description" content="Liberty Developments — internal sales and management workspace.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308170F'/%3E%3Cg transform='translate(13.1 8.6) scale(.3)'%3E%3Cpath d='M 13 145 L 57.5 94 C 39 76 30 68 30 45 C 30 22 44 9 61 9 C 78 9 90 22 90 45 C 90 68 67 78 62.5 98 C 58 118 88 135 113 135' fill='none' stroke='%23C9A961' stroke-width='19' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://zrgreeztrrprbrbovqlc.supabase.co" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/liberty.css">
+<!-- Every module is fetched in parallel up front instead of being
+     discovered one import at a time. -->
+<link rel="modulepreload" href="config.js">
+<link rel="modulepreload" href="js/vendor/supabase-js-2.45.4.js">
+<link rel="modulepreload" href="js/supabaseClient.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/data.js">
+<link rel="modulepreload" href="js/charts.js">
+<link rel="modulepreload" href="js/calendar.js">
+<link rel="modulepreload" href="js/calendarSync.js">
+<link rel="modulepreload" href="js/dropdown.js">
+<link rel="modulepreload" href="js/timegrain.js">
+<link rel="modulepreload" href="js/motion.js">
+<link rel="modulepreload" href="js/share.js">
+<link rel="modulepreload" href="js/drawer.js">
+<link rel="modulepreload" href="js/palette.js">
+<link rel="modulepreload" href="js/indepth.js">
+<link rel="modulepreload" href="js/forms.js">
+<link rel="modulepreload" href="js/profile.js">
+<link rel="modulepreload" href="js/analysis.js">
+<link rel="modulepreload" href="js/standings.js">
+<link rel="modulepreload" href="js/team.js">
+<link rel="modulepreload" href="js/report.js">
+<link rel="modulepreload" href="js/excel.js">
+<link rel="modulepreload" href="js/app.js">
+</head>
+<body>
+
+<!-- ══ TOP BAR ══ -->
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 126 156" aria-hidden="true">
+      <path d="M 13 145 L 57.5 94 C 39 76 30 68 30 45 C 30 22 44 9 61 9 C 78 9 90 22 90 45 C 90 68 67 78 62.5 98 C 58 118 88 135 113 135"/>
+    </svg>
+    <div>
+      <div class="name">liberty</div>
+      <div class="tag">Developments</div>
+    </div>
+  </div>
+  <span class="brand-sep"></span>
+
+  <nav class="nav">
+    <button class="on" data-view="exec">Executive</button>
+    <button data-view="depth">In-Depth</button>
+    <button data-view="analysis" id="navAnalysis" style="display:none">Analysis</button>
+    <span class="nav-ink" aria-hidden="true"></span>
+  </nav>
+  <i class="tb-sweep" id="tbSweep" aria-hidden="true"></i>
+
+    <button class="kbd-hint" id="kbdHint" title="Search and commands">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    Ctrl K
+  </button>
+
+  <div class="who">
+    <div class="meta">
+      <div class="nm" id="whoName">—</div>
+      <div class="rl" id="whoRole">—</div>
+    </div>
+    <button class="avatar" id="whoAvatar" title="Your profile" aria-label="Open your profile">—</button>
+    <button class="btn btn-sm" id="signOut" title="Sign out">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div id="overlay-layer"></div>
+
+<!-- ══ LOADING ══ -->
+<div id="loading" class="on boot" role="status" aria-live="polite" aria-hidden="false">
+  <i class="ld-curtain t" aria-hidden="true"></i>
+  <i class="ld-curtain b" aria-hidden="true"></i>
+  <div class="ld-center">
+    <div class="ld-stage" aria-hidden="true">
+      <span class="ld-glow"></span>
+      <svg class="ld-ticks" viewBox="0 0 220 220"><circle cx="110" cy="110" r="104"/></svg>
+      <span class="ld-track"></span>
+      <span class="ld-orbit"><i class="ld-ring"></i><i class="ld-head"></i></span>
+      <span class="ld-orbit o2"><i class="ld-ring"></i></span>
+      <div class="ld-emblem">
+        <svg class="ld-mark" viewBox="-14 -14 154 184">
+          <defs>
+            <linearGradient id="ldInkGrad" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="116" y2="150">
+              <stop offset="0" stop-color="#F3E6C2"/>
+              <stop offset=".45" stop-color="#C9A961"/>
+              <stop offset="1" stop-color="#8B7645"/>
+            </linearGradient>
+          </defs>
+          <path class="m-ghost" d="M 13 145 L 57.5 94 C 39 76 30 68 30 45 C 30 22 44 9 61 9 C 78 9 90 22 90 45 C 90 68 67 78 62.5 98 C 58 118 88 135 113 135"/>
+          <path class="m-ink" pathLength="100" d="M 13 145 L 57.5 94 C 39 76 30 68 30 45 C 30 22 44 9 61 9 C 78 9 90 22 90 45 C 90 68 67 78 62.5 98 C 58 118 88 135 113 135"/>
+        </svg>
+        <span class="ld-shine"><i></i></span>
+      </div>
+    </div>
+    <div class="ld-word" aria-hidden="true"><span style="--i:0">L</span><span style="--i:1">I</span><span style="--i:2">B</span><span style="--i:3">E</span><span style="--i:4">R</span><span style="--i:5">T</span><span style="--i:6">Y</span></div>
+    <div class="load-copy">
+      <div class="lead" id="loadLead">Preparing your dashboard</div>
+      <div class="sub"><span id="loadSub">Loading the latest data</span></div>
+      <div class="ld-line"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="freshness" id="freshness" aria-hidden="true"></div>
+
+<!-- ══ EXECUTIVE ══ -->
+<section class="page on" id="view-exec">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow" id="execEyebrow">Performance Overview</div>
+      <h1>Executive Dashboard</h1>
+    </div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn" id="btnRefresh">
+        <svg id="refreshIcon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+        Refresh
+      </button>
+      <button class="btn" id="btnAddCompany">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          <line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>
+        </svg>
+        Add Company
+      </button>
+      <button class="btn btn-gold" id="btnAddEntry">
+        <span class="sweep"></span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span>Add Entry</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- filters -->
+  <div class="filters">
+    <div class="fgroup">
+      <label for="fYear">Year</label>
+      <select class="sel" id="fYear"><option value="all">All Years</option></select>
+    </div>
+    <div class="fgroup">
+      <label for="fQuarter">Quarter</label>
+      <select class="sel" id="fQuarter">
+        <option value="all">All Quarters</option>
+        <option value="1">Q1 · Jan–Mar</option><option value="2">Q2 · Apr–Jun</option>
+        <option value="3">Q3 · Jul–Sep</option><option value="4">Q4 · Oct–Dec</option>
+      </select>
+    </div>
+    <div class="fgroup">
+      <label for="fMonth">Month</label>
+      <select class="sel" id="fMonth">
+        <option value="all">All Months</option>
+        <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+        <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+        <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+        <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+      </select>
+    </div>
+    <div class="fgroup">
+      <label for="fStatus">Status</label>
+      <select class="sel" id="fStatus">
+        <option value="all">All Statuses</option>
+        <option value="pending">Pending</option><option value="done">Done</option>
+        <option value="no answer">No Answer</option><option value="lost to sales">Lost to Sales</option>
+      </select>
+    </div>
+    <div class="fgroup">
+      <label for="fCompany">Company</label>
+      <select class="sel" id="fCompany"><option value="all">All Companies</option></select>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+      <span class="filter-count" id="filterCount"><span class="dot"></span><span id="filterCountText"></span></span>
+      <button class="btn btn-sm" id="btnClearFilters">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 4v6h-6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/>
+          <path d="M1 20v-6h6"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/>
+        </svg>
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <div class="section"><h3>At a glance</h3><span class="line"></span></div>
+  <div class="kpis" id="kpis">
+    <div class="kpi">
+      <div class="skel" style="position:absolute;top:19px;right:20px;width:22px;height:22px"></div>
+      <div class="skel" style="width:68px;height:38px"></div>
+      <div class="skel" style="width:22px;height:1px;margin:14px 0 11px"></div>
+      <div class="skel" style="width:86px;height:8px"></div>
+    </div>
+    <div class="kpi">
+      <div class="skel" style="position:absolute;top:19px;right:20px;width:22px;height:22px"></div>
+      <div class="skel" style="width:68px;height:38px"></div>
+      <div class="skel" style="width:22px;height:1px;margin:14px 0 11px"></div>
+      <div class="skel" style="width:86px;height:8px"></div>
+    </div>
+    <div class="kpi">
+      <div class="skel" style="position:absolute;top:19px;right:20px;width:22px;height:22px"></div>
+      <div class="skel" style="width:68px;height:38px"></div>
+      <div class="skel" style="width:22px;height:1px;margin:14px 0 11px"></div>
+      <div class="skel" style="width:86px;height:8px"></div>
+    </div>
+    <div class="kpi">
+      <div class="skel" style="position:absolute;top:19px;right:20px;width:22px;height:22px"></div>
+      <div class="skel" style="width:68px;height:38px"></div>
+      <div class="skel" style="width:22px;height:1px;margin:14px 0 11px"></div>
+      <div class="skel" style="width:86px;height:8px"></div>
+    </div>
+    <div class="kpi">
+      <div class="skel" style="position:absolute;top:19px;right:20px;width:22px;height:22px"></div>
+      <div class="skel" style="width:68px;height:38px"></div>
+      <div class="skel" style="width:22px;height:1px;margin:14px 0 11px"></div>
+      <div class="skel" style="width:86px;height:8px"></div>
+    </div>
+    <div class="kpi">
+      <div class="skel" style="position:absolute;top:19px;right:20px;width:22px;height:22px"></div>
+      <div class="skel" style="width:68px;height:38px"></div>
+      <div class="skel" style="width:22px;height:1px;margin:14px 0 11px"></div>
+      <div class="skel" style="width:86px;height:8px"></div>
+    </div>
+  </div>
+
+  <div class="section" id="agendaSection" style="display:none"><h3>What's due</h3><span class="line"></span></div>
+  <div class="panel" id="agendaPanel" style="margin-bottom:22px;display:none">
+    <div class="panel-head">
+      <h2>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18"/><line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Upcoming
+      </h2>
+      <span class="count" id="agendaCount">0</span>
+    </div>
+    <div class="faded"><div id="agendaList" style="max-height:340px;overflow-y:auto"></div></div>
+  </div>
+
+  <div class="section"><h3>Worth a look</h3><span class="line"></span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px" id="alertGrid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          Needs Action
+        </h2>
+        <span class="count" id="actionCount">0</span>
+      </div>
+      <div class="faded"><div id="actionList" style="max-height:300px;overflow-y:auto"><div class="sk-wrap">
+          <div class="sk-row"><span class="skel" style="width:2px;height:26px"></span>
+            <div style="flex:1"><div class="skel" style="width:46%;height:9px;margin-bottom:8px"></div>
+            <div class="skel" style="width:68%;height:7px"></div></div></div>
+          <div class="sk-row"><span class="skel" style="width:2px;height:26px"></span>
+            <div style="flex:1"><div class="skel" style="width:38%;height:9px;margin-bottom:8px"></div>
+            <div class="skel" style="width:60%;height:7px"></div></div></div>
+        </div></div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          Zero Closers
+        </h2>
+        <span class="count" id="zeroCount">0</span>
+      </div>
+      <div class="faded"><div id="zeroList" style="max-height:300px;overflow-y:auto"><div class="sk-wrap">
+          <div class="sk-row"><span class="skel" style="width:2px;height:26px"></span>
+            <div style="flex:1"><div class="skel" style="width:46%;height:9px;margin-bottom:8px"></div>
+            <div class="skel" style="width:68%;height:7px"></div></div></div>
+          <div class="sk-row"><span class="skel" style="width:2px;height:26px"></span>
+            <div style="flex:1"><div class="skel" style="width:38%;height:9px;margin-bottom:8px"></div>
+            <div class="skel" style="width:60%;height:7px"></div></div></div>
+        </div></div></div>
+    </div>
+  </div>
+
+  <div class="section"><h3>Standings</h3><span class="line"></span></div>
+  <div class="chart-pair">
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Company Rankings
+        </h2>
+        <span class="count" id="rkCount">0</span>
+      </div>
+      <div class="lst-tools">
+        <div class="lst-search">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="rkSearch" type="text" placeholder="Search companies…" autocomplete="off">
+        </div>
+        <select class="sel" id="sortBy" style="min-width:104px;font-size:11px">
+          <option value="score">Score</option>
+          <option value="requests">Requests</option>
+          <option value="deals">Deals</option>
+          <option value="meetings">Meetings</option>
+          <option value="name">A–Z</option>
+        </select>
+      </div>
+      <div class="lst-wrap">
+        <div class="lst-scroll" id="rkList"></div>
+        <div class="lst-cue" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+          Scroll for more
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          </svg>
+          Company Totals
+        </h2>
+        <span class="count" id="ctCount">0</span>
+      </div>
+      <div class="lst-tools">
+        <div class="lst-search">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="ctSearch" type="text" placeholder="Search companies…" autocomplete="off">
+        </div>
+        <span class="lst-hint">Open a company to see each person's share</span>
+      </div>
+      <div class="lst-wrap">
+        <div class="lst-scroll" id="ctList"></div>
+        <div class="lst-cue" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+          Scroll for more
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ IN-DEPTH ══ -->
+<section class="page" id="view-depth">
+  <div class="page-head">
+    <div><div class="eyebrow">Company Analysis</div><h1>In-Depth Report</h1></div>
+  </div>
+
+  <div class="picker">
+    <span class="lb">Select a company</span>
+    <div class="box">
+      <input type="text" id="coSearch" placeholder="Start typing…" autocomplete="off">
+      <div class="drop" id="coDrop"></div>
+    </div>
+  </div>
+
+  <div id="depthEmpty" class="panel">
+    <div class="empty">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <p>Choose a company to see its full record</p>
+      <p class="hint">Every request, meeting, orientation and deal in one place</p>
+    </div>
+  </div>
+
+  <div id="depthBody" style="display:none">
+
+    <div class="co-head" id="coHead"></div>
+
+    <div class="section"><h3>At a glance</h3><span class="line"></span></div>
+    <div class="kpis" id="coKpis"></div>
+
+    <div class="section"><h3>Composition</h3><span class="line"></span></div>
+    <div class="panel" style="margin-bottom:18px">
+      <div class="panel-head">
+        <h2>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>
+          </svg>
+          Activity Breakdown
+        </h2>
+      </div>
+      <div class="donut-wrap" id="donutWrap"></div>
+    </div>
+
+    <div class="section"><h3>The record</h3><span class="line"></span></div>
+    <div class="split">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            Entry History
+          </h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <select class="sel" id="hType" style="min-width:104px;font-size:11px">
+              <option value="all">All Types</option>
+              <option value="request">Request</option><option value="eoi">EOI</option>
+              <option value="meeting">Meeting</option><option value="orientation">Orientation</option>
+              <option value="donedeal">Done Deal</option>
+            </select>
+            <select class="sel" id="hStatus" style="min-width:104px;font-size:11px">
+              <option value="all">All Statuses</option>
+              <option value="pending">Pending</option><option value="done">Done</option>
+              <option value="no answer">No Answer</option><option value="lost to sales">Lost to Sales</option>
+            </select>
+            <span class="count" id="hCount">0</span>
+          </div>
+        </div>
+        <div id="histList"></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="panel" id="oriPanel" style="display:none">
+          <div class="panel-head">
+            <h2>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Orientations
+            </h2>
+            <span class="count" id="oriCount">0</span>
+          </div>
+          <div id="oriList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18"/><circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              Branding
+            </h2>
+            <button class="btn btn-sm" id="btnEditLogo">Edit</button>
+          </div>
+          <div id="logoPanel"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              </svg>
+              Teams
+            </h2>
+            <button class="btn btn-sm" id="btnAddTeam">+ Add</button>
+          </div>
+          <div id="teamList"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══ ENTRY MODAL ══ -->
+<div class="scrim" id="entryScrim">
+  <div class="modal">
+    <span class="corner c-tl"></span><span class="corner c-br"></span>
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow" id="entryEyebrow">New Record</div>
+        <h3 id="entryTitle">Add Entry</h3>
+        <p id="entrySubtitle" style="font-size:11.5px;color:var(--ink-4);margin-top:7px;letter-spacing:.02em">Create a new entry and add it to your pipeline.</p>
+      </div>
+      <button class="x" data-close="entryScrim" aria-label="Close">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="field" id="entryCoField">
+        <label for="entryCo">Company</label>
+        <div style="position:relative">
+          <input class="inp" type="text" id="entryCo" placeholder="Search company…" autocomplete="off">
+          <div class="drop" id="entryCoDrop"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Entry Type</label>
+        <div class="types" id="entryTypes">
+          <button class="type-opt on" data-type="request">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Request</span>
+          </button>
+          <button class="type-opt" data-type="eoi">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg>
+            <span>EOI</span>
+          </button>
+          <button class="type-opt" data-type="meeting">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Meeting</span>
+          </button>
+          <button class="type-opt" data-type="orientation">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Orientation</span>
+          </button>
+          <button class="type-opt" data-type="donedeal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Done Deal</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field" id="qtyField">
+        <label>How Many</label>
+        <div class="stepper">
+          <button type="button" data-qty="-1">−</button>
+          <span class="v" id="qtyVal">1</span>
+          <button type="button" data-qty="1">+</button>
+        </div>
+      </div>
+
+      <div class="field" id="statusField" style="display:none">
+        <label for="entryStatus">Status</label>
+        <select class="sel" id="entryStatus">
+          <option value="pending">Pending</option><option value="done">Done</option>
+          <option value="no answer">No Answer</option><option value="lost to sales">Lost to Sales</option>
+        </select>
+      </div>
+
+      <div class="field" id="meetingField" style="display:none">
+        <label for="entryMeetingDate">Meeting Date</label>
+        <input class="inp" type="date" id="entryMeetingDate">
+      </div>
+
+      <div class="field" id="locationField" style="display:none">
+        <label for="entryLocation">Location <span class="opt">optional</span></label>
+        <input class="inp" type="text" id="entryLocation" placeholder="Almaza Bay, HQ, showroom…">
+      </div>
+
+      <div class="field" id="teamField" style="display:none">
+        <label for="entryTeam">Team <span class="opt">optional</span></label>
+        <select class="sel" id="entryTeam"><option value="">— No team —</option></select>
+      </div>
+
+      <div class="field">
+        <label>Schedule <span class="opt">optional</span></label>
+        <div class="switch" id="schedSwitch"><span class="track"><span class="knob"></span></span><span class="lb">Add a scheduled date</span></div>
+        <div id="schedWrap" style="display:none;margin-top:13px">
+          <div style="display:flex;gap:14px;flex-wrap:wrap">
+            <div style="flex:1;min-width:150px">
+              <input class="inp" type="date" id="entrySchedule" aria-label="Scheduled date">
+            </div>
+            <div style="flex:none;width:120px">
+              <input class="inp" type="time" id="entryScheduleTime" value="10:00" aria-label="Scheduled time">
+            </div>
+          </div>
+          <p style="font-size:10.5px;color:var(--ink-3);margin-top:9px;letter-spacing:.03em">
+            A time makes the entry addable to a calendar.
+          </p>
+          <div class="switch" id="gcalSwitch" style="margin-top:14px">
+            <span class="track"><span class="knob"></span></span>
+            <span class="lb">Sync to your Google Calendar</span>
+          </div>
+          <p id="gcalHint" style="font-size:10px;color:var(--ink-3);margin-top:7px;letter-spacing:.02em"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="entryNotes">Notes <span class="opt">optional</span></label>
+        <textarea id="entryNotes" placeholder="What happened, what's next…"></textarea>
+      </div>
+
+      <div class="field" style="margin-bottom:0">
+        <label for="entryAccount">Key Account <span class="opt">optional</span></label>
+        <input class="inp" type="text" id="entryAccount" placeholder="KA-2026-001">
+      </div>
+
+      <div class="note" id="entryNote"></div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-gold" id="entrySave" style="flex:1"><span class="sweep"></span><span>Save Entry</span></button>
+      <button class="btn btn-ghost" data-close="entryScrim">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COMPANY MODAL ══ -->
+<div class="scrim" id="coScrim">
+  <div class="modal" style="max-width:430px">
+    <span class="corner c-tl"></span><span class="corner c-br"></span>
+    <div class="modal-head">
+      <div><div class="eyebrow">New Record</div><h3>Add Company</h3>
+        <p style="font-size:11.5px;color:var(--ink-4);margin-top:7px;letter-spacing:.02em">Add a developer or client to your pipeline.</p></div>
+      <button class="x" data-close="coScrim" aria-label="Close">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="newCoName">Company Name <span style="color:var(--gold)">*</span></label>
+        <input class="inp" type="text" id="newCoName" placeholder="Palm Hills" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Opening Requests</label>
+        <div class="stepper">
+          <button type="button" data-coqty="-1">−</button>
+          <span class="v" id="coQtyVal">1</span>
+          <button type="button" data-coqty="1">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="newCoStatus">Status <span class="opt">optional</span></label>
+        <select class="sel" id="newCoStatus">
+          <option value="">— None —</option>
+          <option value="pending">Pending</option><option value="done">Done</option>
+          <option value="no answer">No Answer</option><option value="lost to sales">Lost to Sales</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="newCoAccount">Key Account <span class="opt">optional</span></label>
+        <input class="inp" type="text" id="newCoAccount" placeholder="KA-2026-001">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="newCoNotes">Notes <span class="opt">optional</span></label>
+        <textarea id="newCoNotes" placeholder="Anything worth remembering…"></textarea>
+      </div>
+      <div class="note" id="coNote"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-gold" id="coSave" style="flex:1"><span class="sweep"></span><span>Add Company</span></button>
+      <button class="btn btn-ghost" data-close="coScrim">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TEAM MODAL ══ -->
+<div class="scrim" id="teamScrim">
+  <div class="modal" style="max-width:380px">
+    <span class="corner c-tl"></span><span class="corner c-br"></span>
+    <div class="modal-head">
+      <div><div class="eyebrow" id="teamEyebrow">Company</div><h3>Add Team</h3></div>
+      <button class="x" data-close="teamScrim" aria-label="Close">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field" style="margin-bottom:0">
+        <label for="teamName">Team Name</label>
+        <input class="inp" type="text" id="teamName" placeholder="Mohamed's team" autocomplete="off">
+      </div>
+      <div class="note" id="teamNote"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-gold" id="teamSave" style="flex:1"><span class="sweep"></span><span>Add Team</span></button>
+      <button class="btn btn-ghost" data-close="teamScrim">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ ANALYSIS (managers only) ══ -->
+<section class="page" id="view-analysis">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Team Performance</div>
+      <h1>Analysis</h1>
+    </div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn" id="btnAnalysisRefresh">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+        Refresh
+      </button>
+      <button class="btn" id="btnExcel">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="19"/><line x1="15" y1="13" x2="9" y2="19"/>
+        </svg>
+        Excel
+      </button>
+      <button class="btn btn-gold" id="btnReport">
+        <span class="sweep"></span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/>
+          <polyline points="9 15 12 12 15 15"/>
+        </svg>
+        <span>Create Report</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="fgroup">
+      <label for="aYear">Year</label>
+      <select class="sel" id="aYear"><option value="all">All Years</option></select>
+    </div>
+    <div class="fgroup">
+      <label for="aQuarter">Quarter</label>
+      <select class="sel" id="aQuarter">
+        <option value="all">All Quarters</option>
+        <option value="1">Q1 · Jan–Mar</option><option value="2">Q2 · Apr–Jun</option>
+        <option value="3">Q3 · Jul–Sep</option><option value="4">Q4 · Oct–Dec</option>
+      </select>
+    </div>
+    <div class="fgroup">
+      <label for="aMonth">Month</label>
+      <select class="sel" id="aMonth">
+        <option value="all">All Months</option>
+        <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+        <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+        <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+        <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+      </select>
+    </div>
+    <div class="fgroup">
+      <label for="aStatus">Status</label>
+      <select class="sel" id="aStatus">
+        <option value="all">All Statuses</option>
+        <option value="pending">Pending</option><option value="done">Done</option>
+        <option value="no answer">No Answer</option><option value="lost to sales">Lost to Sales</option>
+      </select>
+    </div>
+    <div class="fgroup">
+      <label for="aPerson">Sales Person</label>
+      <select class="sel" id="aPerson"><option value="all">Everyone</option></select>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+      <span class="filter-count" id="aFilterCount"><span class="dot"></span><span id="aFilterText"></span></span>
+      <button class="btn btn-sm" id="aClear">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 4v6h-6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/>
+          <path d="M1 20v-6h6"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/>
+        </svg>
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <div class="section"><h3>Team totals</h3><span class="line"></span></div>
+  <div class="kpis" id="aKpis"></div>
+
+  <div class="section"><h3>Over time</h3><span class="line"></span></div>
+  <div class="chart-pair">
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>
+          </svg>
+          Activity Trend
+        </h2>
+      </div>
+      <div class="grain-bar">
+        <div class="crumbs" id="aCrumbs"></div>
+        <span class="grain-note" id="aGrainNote"></span>
+        <button class="btn-back" id="aBack" style="display:none">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          Back
+        </button>
+      </div>
+      <div class="chart-box" id="aTrend"></div>
+      <div id="aTrendLegend"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Contribution
+        </h2>
+        <div class="measure-tabs" id="aMeasures"></div>
+      </div>
+      <div class="chart-box" id="aColumns"></div>
+      <div id="aColumnsLegend"></div>
+    </div>
+
+  </div>
+
+  <div class="section"><h3>Worth acting on</h3><span class="line"></span></div>
+  <div class="panel" style="margin-bottom:22px">
+    <div class="panel-head">
+      <h2>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Signals
+      </h2>
+      <span class="count" id="aAlertCount">0</span>
+    </div>
+    <div class="faded"><div id="aAlerts" style="max-height:420px;overflow-y:auto"></div></div>
+  </div>
+</section>
+
+<!-- ══ IN-DEPTH ══ -->
+
+<!-- ══ REPORT BUILDER ══ -->
+<div class="scrim" id="reportScrim" role="dialog" aria-modal="true" aria-labelledby="reportTitle" aria-hidden="true">
+  <div class="modal" style="max-width:520px">
+    <span class="corner c-tl"></span><span class="corner c-br"></span>
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">Executive Reporting</div>
+        <h3 id="reportTitle">Create Report</h3>
+        <p style="font-size:11.5px;color:var(--ink-4);margin-top:7px;letter-spacing:.02em">
+          A summary for senior management. Figures are team totals — no individual names.
+        </p>
+      </div>
+      <button class="x" data-close="reportScrim" aria-label="Close">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="field">
+        <label>Period</label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:130px">
+            <select class="sel" id="rYear" style="width:100%"><option value="all">All Years</option></select>
+          </div>
+          <div style="flex:1;min-width:130px">
+            <select class="sel" id="rMonth" style="width:100%">
+              <option value="all">All Months</option>
+              <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+              <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+              <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+            </select>
+          </div>
+        </div>
+        <p style="font-size:10.5px;color:var(--ink-3);margin-top:9px;letter-spacing:.02em">
+          Choosing a period adds the comparison against the one before it.
+        </p>
+      </div>
+
+      <div class="field">
+        <label>Include these figures</label>
+        <div id="rMetrics" class="r-metrics"></div>
+      </div>
+
+      <div class="field">
+        <label>Sections</label>
+        <div class="switch on" id="rTrend" style="margin-bottom:12px">
+          <span class="track"><span class="knob"></span></span>
+          <span class="lb">Activity trend chart</span>
+        </div>
+        <div class="switch on" id="rSummary">
+          <span class="track"><span class="knob"></span></span>
+          <span class="lb">Written summary of the period</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Recommendations</label>
+        <div class="switch" id="rRecToggle">
+          <span class="track"><span class="knob"></span></span>
+          <span class="lb">Add your own recommendations</span>
+        </div>
+        <div id="rRecWrap" style="display:none;margin-top:13px">
+          <div id="rRecList"></div>
+          <button type="button" class="btn btn-sm" id="rRecAdd" style="margin-top:10px">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add another
+          </button>
+          <p style="font-size:10.5px;color:var(--ink-3);margin-top:9px;letter-spacing:.02em">
+            Press Enter to start the next one.
+          </p>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:0">
+        <label>Page style</label>
+        <div class="r-style">
+          <button type="button" class="r-opt on" data-style="light">
+            <span class="sw-light"></span>Light — best for printing
+          </button>
+          <button type="button" class="r-opt" data-style="dark">
+            <span class="sw-dark"></span>Dark — matches the app
+          </button>
+        </div>
+      </div>
+
+      <div class="note" id="rNote"></div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-gold" id="rPdf" style="flex:1">
+        <span class="sweep"></span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <path d="M6 14h12v8H6z"/>
+        </svg>
+        <span>PDF</span>
+      </button>
+      <button class="btn" id="rWord" style="flex:1">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+        </svg>
+        Word
+      </button>
+      <button class="btn btn-ghost" data-close="reportScrim">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SIDE DRAWER ══ -->
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <div class="eyebrow" id="drawerEyebrow">Details</div>
+      <h3 id="drawerTitle">—</h3>
+    </div>
+    <button class="x" id="drawerClose" aria-label="Close details">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none"></div>
+</aside>
+
+<!-- ══ PROFILE ══ -->
+<div class="scrim" id="profileScrim" role="dialog" aria-modal="true" aria-labelledby="profileTitle" aria-hidden="true">
+  <div class="modal" style="max-width:420px">
+    <span class="corner c-tl"></span><span class="corner c-br"></span>
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">Your Account</div>
+        <h3 id="profileTitle">Profile</h3>
+      </div>
+      <button class="x" data-close="profileScrim" aria-label="Close">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="pf-head">
+        <div class="pf-shot" id="pfShot">—</div>
+        <div class="pf-meta">
+          <div class="pf-name" id="pfName">—</div>
+          <div class="pf-role" id="pfRole">—</div>
+        </div>
+      </div>
+
+      <label class="dropzone" id="pfDrop" for="pfFile" style="margin-bottom:6px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <span class="t">Drop a photo, or choose a file</span>
+        <span class="s">JPG · PNG · WebP · up to 3 MB</span>
+        <input type="file" id="pfFile" accept="image/jpeg,image/png,image/webp" style="display:none">
+      </label>
+      <div class="brand-bar" id="pfBar"><div class="fill" id="pfFill"></div></div>
+      <div style="margin-top:10px"><button class="btn btn-sm btn-danger" id="pfRemove" style="display:none">Remove photo</button></div>
+
+      <div class="field" style="margin:24px 0 0">
+        <label for="pfNameInput">Display Name</label>
+        <input class="inp" id="pfNameInput" autocomplete="name" placeholder="Your full name">
+        <p style="font-size:10.5px;color:var(--ink-3);margin-top:8px;letter-spacing:.02em">
+          This is the name your team sees across the CRM.
+        </p>
+      </div>
+
+      <div class="field" style="margin:24px 0 0">
+        <label for="pfPass">New Password</label>
+        <div class="tm-pass">
+          <input class="inp" id="pfPass" type="password" autocomplete="new-password" placeholder="Leave blank to keep your current one">
+          <button type="button" class="btn btn-sm" id="pfPassShow">Show</button>
+        </div>
+        <p style="font-size:10.5px;color:var(--ink-3);margin-top:8px;letter-spacing:.02em">
+          At least 8 characters. You'll stay signed in.
+        </p>
+      </div>
+
+      <button type="button" class="btn btn-sm" id="pfTeam" style="display:none;margin-top:22px;width:100%">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Manage team
+      </button>
+
+      <div class="note" id="pfNote"></div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-gold" id="pfSave" style="flex:1"><span class="sweep"></span><span>Save Changes</span></button>
+      <button class="btn btn-ghost" data-close="profileScrim">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TEAM (manager only) ══ -->
+<div class="scrim" id="teamAdminScrim" role="dialog" aria-modal="true" aria-labelledby="teamAdminTitle" aria-hidden="true">
+  <div class="modal" style="max-width:640px">
+    <span class="corner c-tl"></span><span class="corner c-br"></span>
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">Manager</div>
+        <h3 id="teamAdminTitle">Team</h3>
+        <p style="font-size:11.5px;color:var(--ink-4);margin-top:7px;letter-spacing:.02em">
+          Add people, change their email or password, and suspend access when someone leaves.
+        </p>
+      </div>
+      <button class="x" data-close="teamAdminScrim" aria-label="Close">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body" style="padding-top:6px">
+      <div class="tm-bar">
+        <span class="tm-count" id="tmCount">—</span>
+        <button class="btn btn-sm btn-gold" id="tmAddToggle">
+          <span class="sweep"></span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>Add person</span>
+        </button>
+      </div>
+
+      <div class="tm-add" id="tmAdd">
+        <div class="tm-grid">
+          <div class="field"><label for="tmNewName">Full name</label>
+            <input class="inp" id="tmNewName" autocomplete="off" placeholder="Marwan Alaa"></div>
+          <div class="field"><label for="tmNewEmail">Email</label>
+            <input class="inp" id="tmNewEmail" type="email" autocomplete="off" placeholder="name@liberty.com"></div>
+        </div>
+        <div class="field" style="margin-bottom:10px"><label for="tmNewPass">Password</label>
+          <div class="tm-pass">
+            <input class="inp" id="tmNewPass" autocomplete="new-password" placeholder="At least 8 characters">
+            <button type="button" class="btn btn-sm" id="tmGen">Generate</button>
+          </div>
+        </div>
+        <div class="note" id="tmAddNote"></div>
+        <div style="display:flex;gap:9px;justify-content:flex-end">
+          <button class="btn btn-sm btn-ghost" id="tmAddCancel">Cancel</button>
+          <button class="btn btn-sm btn-gold" id="tmAddSave"><span class="sweep"></span><span>Create account</span></button>
+        </div>
+      </div>
+
+      <div class="tm-creds" id="tmCreds"></div>
+      <div id="tmList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTRIBUTION (Company Totals) ══ -->
+<div class="scrim" id="shareScrim" role="dialog" aria-modal="true" aria-labelledby="shareTitle" aria-hidden="true">
+  <div class="modal sh-modal">
+    <span class="corner c-tl"></span><span class="corner c-br"></span>
+    <div class="modal-head">
+      <div class="sh-id">
+        <span class="sh-crest" id="shareCrest"></span>
+        <div style="min-width:0">
+          <div class="eyebrow">Contribution</div>
+          <h3 id="shareTitle">—</h3>
+          <p class="sh-lede" id="shareLede"></p>
+        </div>
+      </div>
+      <button class="x" data-close="shareScrim" aria-label="Close">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body sh-body">
+      <div class="sh-chart" id="shareChart">
+        <span class="sh-halo"></span>
+        <svg class="sh-ring" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="124"/></svg>
+        <div class="sh-donut" id="shareDonut"></div>
+        <div class="sh-center" id="shareCenter" aria-live="polite">
+          <div class="sh-big" id="shBig">0</div>
+          <div class="sh-cap" id="shCap">Total points</div>
+          <div class="sh-sub" id="shSub"></div>
+        </div>
+      </div>
+      <div class="sh-side">
+        <div class="sh-legend-h">
+          <span>Sales person</span><span>Share</span>
+        </div>
+        <div class="sh-legend" id="shareLegend"></div>
+      </div>
+      <div class="sh-detail" id="shareDetail"></div>
+    </div>
+
+    <div class="modal-foot sh-foot">
+      <span class="sh-note">Points · Request 1 · Meeting 5 · Done Deal 10 · EOI 1</span>
+      <button class="btn btn-gold" id="shareOpen"><span class="sweep"></span><span>Open full record</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONFIRMATION ══ -->
+<div class="scrim" id="confirmScrim" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
+  <div class="modal" style="max-width:420px">
+    <span class="corner c-tl"></span><span class="corner c-br"></span>
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow" id="confirmEyebrow">Confirm</div>
+        <h3 id="confirmTitle">Are you sure?</h3>
+      </div>
+    </div>
+    <div class="modal-body" id="confirmBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-gold" id="confirmOk" style="flex:1"><span class="sweep"></span><span>Confirm</span></button>
+      <button class="btn btn-ghost" id="confirmCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COMMAND PALETTE ══ -->
+<div class="palette-scrim" id="paletteScrim" role="dialog" aria-modal="true" aria-label="Search and commands" aria-hidden="true">
+  <div class="palette">
+    <div class="palette-top">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input id="paletteInput" type="text" placeholder="Search companies or run a command…" autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="palette-list" id="paletteList"></div>
+  </div>
+</div>
+
+<div class="tip" id="chartTip"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
